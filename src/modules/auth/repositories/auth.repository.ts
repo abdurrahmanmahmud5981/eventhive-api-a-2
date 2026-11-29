@@ -1,5 +1,5 @@
 import { pool } from "../../../database/db";
-import type { PublicUser, Role } from "../interfaces/auth.interface";
+import type { PublicUser, Role, UserWithPassword } from "../interfaces/auth.interface";
 
 const findUserByEmail = async (email: string): Promise<{ id: number } | null> => {
   const result = await pool.query<{ id: number }>(
@@ -24,4 +24,12 @@ const createUser = async (
   return result.rows[0]!;
 };
 
-export const authRepository = { findUserByEmail, createUser };
+const findUserWithPasswordByEmail = async (email: string): Promise<UserWithPassword | null> => {
+  const result = await pool.query<UserWithPassword>(
+    `SELECT id, name, email, role, password FROM users WHERE email = $1`,
+    [email]
+  );
+  return result.rows[0] ?? null;
+};
+
+export const authRepository = { findUserByEmail, createUser, findUserWithPasswordByEmail };

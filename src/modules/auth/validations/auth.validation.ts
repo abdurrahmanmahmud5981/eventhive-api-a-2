@@ -17,3 +17,9 @@ export const registerSchema = z.object({
     .enum(["attendee", "organizer"], { error: "Role must be either attendee or organizer" })
     .optional(),
 });
+
+export const loginSchema = z.object({
+  email: z.email({ error: "A valid email is required" }).trim(),
+  // No length rule here: login only checks the password against the stored hash
+  password: z.string({ error: "Password is required" }).min(1, "Password is required"),
+});

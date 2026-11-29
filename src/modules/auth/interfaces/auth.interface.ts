@@ -22,4 +22,18 @@ interface PublicUser {
   updated_at: Date;
 }
 
-export type { Role, RegisterPayload, LoginPayload, PublicUser };
+// User row including the password hash (used internally for login only)
+interface UserWithPassword {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+  password: string;
+}
+
+interface LoginResult {
+  token: string;
+  user: Omit<UserWithPassword, "password">;
+}
+
+export type { Role, RegisterPayload, LoginPayload, PublicUser, UserWithPassword, LoginResult };
