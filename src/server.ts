@@ -3,7 +3,7 @@ import { env } from "./config/env";
 import { initDB } from "./database";
 
 
-const bootstrap = async (): Promise<void> => {
+const start = async (): Promise<void> => {
   try {
     await initDB();
     app.listen(env.PORT, () => {
@@ -15,4 +15,4 @@ const bootstrap = async (): Promise<void> => {
   }
 };
 
-bootstrap();
+start();
