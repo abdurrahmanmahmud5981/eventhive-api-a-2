@@ -1,6 +1,8 @@
 import express, { type Application } from "express";
 import cors from "cors";
 import helmet from "helmet";
+import { authRoutes } from "./modules/auth/routes/auth.routes";
+import { globalErrorHandler, notFoundHandler } from "./middleware/globalErrorHandler";
 
 
 const app: Application = express();
@@ -9,9 +11,8 @@ app.use(helmet());
 
 const corseOptions = {
   origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true
  
 };
 
@@ -22,10 +23,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // API routes will be registered here.
+
 // Root API route
 app.get("/",(_req: express.Request,res: express.Response)=>{
       res.json({ success: true, message: 'EventHive API is running' });
 })
+
+// auth routes
+app.use('/api/v1/auth', authRoutes);
+
+// 404 for unknown routes + centralized error handler (must be registered last)
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
 
 export default app;
