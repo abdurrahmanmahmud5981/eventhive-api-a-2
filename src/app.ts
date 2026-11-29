@@ -23,7 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // API routes will be registered here.
 // Root API route
-app.get("/",(req: express.Request,res: express.Response)=>{
+app.get("/",(_req: express.Request,res: express.Response)=>{
       res.json({ success: true, message: 'EventHive API is running' });
 })
 
