@@ -24,7 +24,7 @@ export const auth =
       throw new AppError(401, "Unauthorized: token is missing");
     }
 
-    // Accept both "Bearer <token>" and plain "<token>"
+    // 
     const token = authHeader.replace(/^Bearer\s+/i, "").trim();
     if (!token) {
       throw new AppError(401, "Unauthorized: token is missing");

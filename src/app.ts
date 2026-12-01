@@ -2,6 +2,7 @@ import express, { type Application } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { authRoutes } from "./modules/auth/routes/auth.routes";
+import { eventRoutes } from "./modules/event/routes/event.routes";
 import { globalErrorHandler, notFoundHandler } from "./middleware/globalErrorHandler";
 
 
@@ -31,6 +32,9 @@ app.get("/",(_req: express.Request,res: express.Response)=>{
 
 // auth routes
 app.use('/api/v1/auth', authRoutes);
+
+// event routes
+app.use('/api/v1/events', eventRoutes);
 
 // 404 for unknown routes + centralized error handler (must be registered last)
 app.use(notFoundHandler);
