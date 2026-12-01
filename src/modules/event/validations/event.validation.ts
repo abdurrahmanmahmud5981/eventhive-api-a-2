@@ -30,3 +30,10 @@ export const createEventSchema = z.object({
     .max(99999999.99, "price is too large")
     .multipleOf(0.01, "price can have at most 2 decimal places"),
 });
+
+
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((data) => Object.values(data).some((value) => value !== undefined), {
+    error: "At least one field is required to update",
+  });
