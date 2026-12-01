@@ -17,4 +17,19 @@ interface Booking {
   updated_at: Date;
 }
 
-export type { BookingStatus, CreateBookingPayload, Booking };
+// One item of GET /api/v1/bookings (booking + nested event summary)
+interface UserBooking {
+  id: number;
+  event: {
+    id: number;
+    title: string;
+    date: Date;
+    location: string;
+  };
+  tickets_booked: number;
+  total_price: string;
+  status: BookingStatus;
+  created_at: Date;
+}
+
+export type { BookingStatus, CreateBookingPayload, Booking, UserBooking };

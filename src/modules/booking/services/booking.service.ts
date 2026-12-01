@@ -1,6 +1,6 @@
 import { AppError } from "../../../utils/AppError";
 import { eventRepository } from "../../event/repositories/event.repository";
-import type { Booking, CreateBookingPayload } from "../interfaces/booking.interface";
+import type { Booking, CreateBookingPayload, UserBooking } from "../interfaces/booking.interface";
 import { bookingRepository } from "../repositories/booking.repository";
 
 // create booking service (steps follow the spec's business rules 1–6)
@@ -36,4 +36,37 @@ const createBooking = async (userId: number, payload: CreateBookingPayload): Pro
   return bookingRepository.createBooking(event_id, userId, tickets_booked, totalPrice);
 };
 
-export const bookingService = { createBooking };
+// get user bookings service (only the logged-in user's bookings)
+const getMyBookings = async (userId: number): Promise<UserBooking[]> => {
+  return bookingRepository.findBookingsByAttendee(userId);
+};
+
+// cancel booking service (steps follow the spec's business rules 1–4)
+const cancelBooking = async (bookingId: number, userId: number): Promise<Booking> => {
+  // 1. Booking must exist (404), and belong to the user (403)
+  const booking = await bookingRepository.findBookingById(bookingId);
+  if (!booking) {
+    throw new AppError(404, "Booking not found");
+  }
+  if (booking.attendee_id !== userId) {
+    throw new AppError(403, "You can only cancel your own bookings");
+  }
+
+  // 2. Can't cancel twice
+  if (booking.status === "cancelled") {
+    throw new AppError(409, "Booking is already cancelled");
+  }
+
+  // 3. Can't cancel after the event has started
+  const event = await eventRepository.findEventById(booking.event_id);
+  if (event && new Date(event.date).getTime() <= Date.now()) {
+    throw new AppError(400, "Cannot cancel a booking after the event has started");
+  }
+
+  // 4. Mark as cancelled, then give the seats back to the event
+  const cancelled = await bookingRepository.cancelBooking(bookingId);
+  await bookingRepository.incrementAvailableSeats(booking.event_id, booking.tickets_booked);
+  return cancelled;
+};
+
+export const bookingService = { createBooking, getMyBookings, cancelBooking };

@@ -14,4 +14,10 @@ router.post(
   bookingController.createBooking
 );
 
+// Get the logged-in user's bookings  ->  GET /api/v1/bookings
+router.get("/", auth(), bookingController.getMyBookings);
+
+// Cancel own booking  ->  PATCH /api/v1/bookings/:id/cancel
+router.patch("/:id/cancel", auth(), bookingController.cancelBooking);
+
 export const bookingRoutes = router;
