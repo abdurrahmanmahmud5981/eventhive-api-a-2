@@ -8,7 +8,7 @@ A REST API for an event and ticket booking platform. Organizers create and manag
 | :--- | :--- |
 | **Live API** | `https://eventhive-api-st0h.onrender.com` |
 | **GitHub Repository** | https://github.com/abdurrahmanmahmud5981/eventhive-api-a-2 |
-| **Interview Video** | `<INTERVIEW_VIDEO_URL>` |
+| **Interview Video** | `https://drive.google.com/drive/folders/1j05-fYgjtZG8c6xH9RjInPgv8dBkufnC?usp=sharing` |
 
 ---
 
