@@ -6,7 +6,7 @@ A REST API for an event and ticket booking platform. Organizers create and manag
 
 | | |
 | :--- | :--- |
-| **Live API** | `<LIVE_DEPLOYMENT_URL>` |
+| **Live API** | `https://eventhive-api-st0h.onrender.com` |
 | **GitHub Repository** | https://github.com/abdurrahmanmahmud5981/eventhive-api-a-2 |
 | **Interview Video** | `<INTERVIEW_VIDEO_URL>` |
 
@@ -229,7 +229,7 @@ For endpoints with an `:id`, the API first checks that the resource exists (`404
 
 ## 🌐 API Endpoints
 
-Base URL: `<LIVE_DEPLOYMENT_URL>/api/v1`
+Base URL: `https://eventhive-api-st0h.onrender.com/api/v1`
 
 | # | Method | Endpoint | Access |
 | :-: | :--- | :--- | :--- |
